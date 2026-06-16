@@ -1,0 +1,14 @@
+langchain
+langchain-community
+langgraph
+ollama
+speechrecognition
+pyaudio
+pyttsx3
+livekit-agents
+livekit-plugins-silero
+livekit-plugins-openai
+requests
+fastapi
+uvicorn
+python-multipart

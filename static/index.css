@@ -1,0 +1,938 @@
+/* ==========================================================================
+   VoxSphere AI - Elite Visual & Layout CSS Stylesheet
+   ========================================================================== */
+
+/* 1. Global Tokens & Custom Color System */
+:root {
+    --bg-dark: hsl(224, 30%, 5%);
+    --bg-card: rgba(13, 18, 30, 0.45);
+    --bg-input: rgba(17, 24, 39, 0.5);
+    
+    --border-color: rgba(255, 255, 255, 0.05);
+    --border-hover: rgba(0, 242, 254, 0.25);
+    
+    --text-primary: #f9fafb;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
+    
+    /* Core Neon Colors */
+    --color-cyan: #00f2fe;
+    --color-blue: #3b82f6;
+    --color-purple: #a855f7;
+    --color-pink: #ec4899;
+    --color-red: #ef4444;
+    --color-orange: #f97316;
+    
+    /* Gradients */
+    --gradient-cyan-blue: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-blue) 100%);
+    --gradient-recording: linear-gradient(135deg, var(--color-red) 0%, var(--color-orange) 100%);
+    --gradient-thinking: linear-gradient(135deg, var(--color-purple) 0%, var(--color-pink) 100%);
+    --gradient-speaking: linear-gradient(135deg, #38bdf8 0%, #0369a1 100%);
+    
+    /* Shadows & Glows */
+    --shadow-glass: 0 16px 40px 0 rgba(0, 0, 0, 0.45);
+    --shadow-inner: inset 0 2px 4px 0 rgba(255, 255, 255, 0.05);
+    --shadow-cyan-glow: 0 0 40px rgba(0, 242, 254, 0.25);
+    --shadow-red-glow: 0 0 40px rgba(239, 68, 68, 0.35);
+    --shadow-purple-glow: 0 0 40px rgba(168, 85, 247, 0.3);
+    
+    /* Layout Constants */
+    --header-height: 70px;
+}
+
+/* 2. Global Viewport Constraints */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, .logo h1 {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* 3. Shiftable Organic Background Glows */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: 0;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.orb-1 {
+    top: -10%;
+    left: 10%;
+    width: 45vw;
+    height: 45vw;
+    background: radial-gradient(circle, var(--color-cyan) 0%, rgba(0,0,0,0) 70%);
+    animation: shiftOrb1 25s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    bottom: -15%;
+    right: 5%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, var(--color-blue) 0%, rgba(0,0,0,0) 70%);
+    animation: shiftOrb2 30s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+    top: 35%;
+    left: 45%;
+    width: 30vw;
+    height: 30vw;
+    background: radial-gradient(circle, var(--color-purple) 0%, rgba(0,0,0,0) 70%);
+    animation: shiftOrb3 28s ease-in-out infinite alternate;
+}
+
+/* 4. Main App Container (Viewport Locked) */
+.app-viewport {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    padding: 0 40px;
+}
+
+/* 5. App Header */
+.app-header {
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 26px;
+    background: var(--gradient-cyan-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rotateSlow 25s linear infinite;
+}
+
+.logo h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo h1 span {
+    background: var(--gradient-cyan-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 6px 14px;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-indicator.online {
+    background-color: #10b981;
+    box-shadow: 0 0 10px #10b981;
+}
+
+.status-text {
+    color: var(--text-secondary);
+}
+
+/* 6. Dashboard Grid Layout (Fully Aligned) */
+.dashboard-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    grid-template-rows: 1fr;
+    gap: 32px;
+    padding: 24px 0;
+    height: calc(100vh - var(--header-height));
+    overflow: hidden;
+}
+
+/* 7. Left Panel: Voice Console */
+.voice-console {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Sphere Card Container */
+.sphere-card {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-glass);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    padding: 30px 20px;
+    overflow: hidden;
+}
+
+.vox-sphere-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    flex: 1;
+}
+
+/* 3D Glass Sphere Button */
+.vox-sphere-button {
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    width: 200px;
+    height: 200px;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border-radius: 50%;
+    margin-bottom: 24px;
+}
+
+.vox-sphere-button:hover {
+    transform: scale(1.04);
+}
+
+.sphere-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 20px 30px rgba(255, 255, 255, 0.07), 
+                inset 0 -20px 30px rgba(0, 0, 0, 0.5),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: visible;
+}
+
+/* 3D Specular Highlight reflection overlay */
+.sphere-shine {
+    position: absolute;
+    top: 5%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.15) 100%);
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* Core glowing core */
+.sphere-core {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--color-cyan) 0%, var(--color-blue) 75%, #06122d 100%);
+    box-shadow: var(--shadow-cyan-glow);
+    z-index: 5;
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Pulse Outer Aura */
+.sphere-pulse {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    background: var(--gradient-cyan-blue);
+    opacity: 0.12;
+    z-index: 2;
+    animation: ripplePulse 3.5s ease-out infinite;
+    transition: all 0.6s ease;
+}
+
+/* Spinner Border for Loading/Thinking */
+.processing-svg {
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    top: -5%;
+    left: -5%;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.processing-svg circle {
+    fill: none;
+    stroke: var(--color-purple);
+    stroke-width: 2;
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    transform-origin: 50% 50%;
+}
+
+.mic-icon {
+    font-size: 40px;
+    color: white;
+    z-index: 20;
+    transition: all 0.3s ease;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* SPECIFIC SPHERE STATES */
+
+/* 1. Recording State */
+.vox-sphere-button.recording .sphere-core {
+    background: radial-gradient(circle at 35% 35%, var(--color-red) 0%, var(--color-orange) 80%, #200005 100%);
+    box-shadow: var(--shadow-red-glow);
+}
+
+.vox-sphere-button.recording .sphere-pulse {
+    background: var(--gradient-recording);
+    animation: ripplePulse 1.8s ease-out infinite;
+}
+
+.vox-sphere-button.recording .mic-icon {
+    color: #ffcccc;
+    transform: scale(0.92);
+}
+
+/* 2. Thinking State */
+.vox-sphere-button.thinking .sphere-core {
+    background: radial-gradient(circle at 35% 35%, var(--color-purple) 0%, var(--color-pink) 80%, #17001a 100%);
+    box-shadow: var(--shadow-purple-glow);
+    transform: scale(0.95);
+}
+
+.vox-sphere-button.thinking .processing-svg {
+    opacity: 1;
+}
+
+.vox-sphere-button.thinking .processing-svg circle {
+    animation: spinRing 2s linear infinite, drawRing 1.5s ease-in-out infinite alternate;
+}
+
+.vox-sphere-button.thinking .mic-icon {
+    animation: pulseIcon 1.5s infinite ease-in-out;
+}
+
+/* 3. Speaking State */
+.vox-sphere-button.speaking .sphere-core {
+    background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #0284c7 80%, #032438 100%);
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.3);
+}
+
+.vox-sphere-button.speaking .sphere-pulse {
+    background: var(--gradient-speaking);
+    animation: ripplePulse 2.5s ease-out infinite;
+}
+
+/* Dynamic Soundwave Bars Visualizer */
+.wave-visualizer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    height: 50px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wave-visualizer.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.wave-bar {
+    width: 3.5px;
+    height: 8px;
+    background: var(--gradient-cyan-blue);
+    border-radius: 4px;
+    transition: height 0.1s ease;
+}
+
+.wave-visualizer.active .wave-bar {
+    animation: bounceBar 1.1s ease-in-out infinite alternate;
+}
+
+.wave-visualizer.recording .wave-bar {
+    background: var(--gradient-recording);
+    animation: bounceBar 0.7s ease-in-out infinite alternate;
+}
+
+.wave-visualizer.speaking .wave-bar {
+    background: var(--gradient-speaking);
+    animation: bounceBar 0.9s ease-in-out infinite alternate;
+}
+
+/* Bar Delay offsets */
+.bar-1  { animation-delay: 0.1s; }
+.bar-2  { animation-delay: 0.25s; }
+.bar-3  { animation-delay: 0.4s; }
+.bar-4  { animation-delay: 0.15s; }
+.bar-5  { animation-delay: 0.3s; }
+.bar-6  { animation-delay: 0.45s; }
+.bar-7  { animation-delay: 0.2s; }
+.bar-8  { animation-delay: 0.35s; }
+.bar-9  { animation-delay: 0.1s; }
+.bar-10 { animation-delay: 0.25s; }
+
+/* Status Card styling */
+.status-card {
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+}
+
+.status-badge-container {
+    margin-bottom: 12px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: all 0.3s ease;
+}
+
+.status-badge.status-idle {
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    color: var(--color-blue);
+}
+
+.status-badge.status-listening {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: var(--color-red);
+    animation: breathingGlow 1.5s infinite ease-in-out;
+}
+
+.status-badge.status-thinking {
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    color: var(--color-purple);
+    animation: breathingGlow 1.2s infinite ease-in-out;
+}
+
+.status-badge.status-speaking {
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #38bdf8;
+}
+
+.status-primary {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+.status-secondary {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Control Settings Card (Bottom Left) */
+.settings-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 16px 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-glass);
+}
+
+.settings-grid {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.settings-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.settings-item:first-child {
+    flex: 1;
+}
+
+.settings-item label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Select Form Element Styling */
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#voiceSelect {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 32px 10px 14px;
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: all 0.3s;
+}
+
+#voiceSelect:hover, #voiceSelect:focus {
+    border-color: var(--border-hover);
+}
+
+.select-chevron {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+.toggle-item {
+    align-items: center;
+    flex: 0 0 70px;
+}
+
+.toggle-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.toggle-btn:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+}
+
+.toggle-btn.muted {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: var(--color-red);
+}
+
+/* 8. Right Panel: Chat Console */
+.chat-console {
+    height: 100%;
+    min-height: 0;
+}
+
+.chat-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow: hidden;
+}
+
+.chat-header {
+    height: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chat-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+}
+
+.chat-header h2 i {
+    background: var(--gradient-cyan-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.clear-btn:hover {
+    color: var(--color-red);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+/* Scrollable message container */
+.chat-feed {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Dialogue Message Layouts */
+.message-wrapper {
+    display: flex;
+    gap: 12px;
+    max-width: 80%;
+    animation: slideMessage 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.message-wrapper.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-wrapper.assistant {
+    align-self: flex-start;
+}
+
+/* Avatar Icons */
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.user .message-avatar {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--color-blue);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.assistant .message-avatar {
+    background: rgba(0, 242, 254, 0.08);
+    color: var(--color-cyan);
+    border-color: rgba(0, 242, 254, 0.2);
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user .message-content {
+    align-items: flex-end;
+}
+
+.assistant .message-content {
+    align-items: flex-start;
+}
+
+/* Message Bubble */
+.message-bubble {
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    border: 1px solid var(--border-color);
+}
+
+.user .message-bubble {
+    background: var(--gradient-cyan-blue);
+    color: white;
+    border-top-right-radius: 2px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);
+}
+
+.assistant .message-bubble {
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-primary);
+    border-top-left-radius: 2px;
+}
+
+/* Rendered markdown code block */
+.message-bubble code {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.message-time {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Chat Input Bar */
+.chat-input-area {
+    padding: 16px 24px;
+    background: rgba(0,0,0,0.12);
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-form {
+    display: flex;
+    gap: 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 8px 8px 8px 16px;
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.chat-form:focus-within {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.1);
+}
+
+.chat-form input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.chat-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.send-btn {
+    background: var(--gradient-cyan-blue);
+    border: none;
+    outline: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.send-btn:hover {
+    transform: scale(1.04);
+}
+
+.send-btn:active {
+    transform: scale(0.96);
+}
+
+
+
+/* 10. Scrollbar customization */
+.chat-feed::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-feed::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-feed::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+}
+
+.chat-feed::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* 11. Keyframe Animations */
+@keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ripplePulse {
+    0% {
+        transform: scale(0.98);
+        opacity: 0.15;
+    }
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+@keyframes spinRing {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes drawRing {
+    0% { stroke-dashoffset: 280; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes pulseIcon {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.88); opacity: 0.75; }
+}
+
+@keyframes bounceBar {
+    from { height: 6px; }
+    to { height: 42px; }
+}
+
+@keyframes breathingGlow {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes slideMessage {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Shiftable Orb Keyframes */
+@keyframes shiftOrb1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(60px, -40px) scale(1.08); }
+    100% { transform: translate(-30px, 20px) scale(0.95); }
+}
+
+@keyframes shiftOrb2 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-80px, 30px) scale(0.92); }
+    100% { transform: translate(40px, -60px) scale(1.05); }
+}
+
+@keyframes shiftOrb3 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, 50px) scale(1.1); }
+    100% { transform: translate(-50px, -30px) scale(0.9); }
+}
+
+/* 12. Responsive Breakpoints */
+@media (max-width: 900px) {
+    html, body {
+        overflow-y: auto;
+        height: auto;
+    }
+    
+    .app-viewport {
+        height: auto;
+        padding: 0 16px;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 24px;
+        overflow: visible;
+        padding: 16px 0;
+    }
+    
+    .voice-console {
+        height: auto;
+    }
+    
+    .sphere-card {
+        height: 380px;
+    }
+    
+    .chat-console {
+        height: 500px;
+    }
+}

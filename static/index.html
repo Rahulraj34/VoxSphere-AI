@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxSphere AI — Premium Local Voice Assistant</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Animated Ambient Glowing Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-viewport">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-circle-nodes logo-icon"></i>
+                <h1>Vox<span>Sphere</span> AI</h1>
+            </div>
+            <div class="system-status">
+                <span class="status-indicator online"></span>
+                <span class="status-text">Ollama Local (mistral)</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Workspace -->
+        <main class="dashboard-grid">
+            <!-- Left Panel: Voice Console -->
+            <section class="voice-console">
+                <div class="sphere-card">
+                    <!-- Glassmorphic sphere wrapper -->
+                    <div class="vox-sphere-container">
+                        <button id="micBtn" class="vox-sphere-button" aria-label="Toggle Microphone">
+                            <div class="sphere-shell">
+                                <!-- Specular reflection/glass shine layers -->
+                                <div class="sphere-shine"></div>
+                                <div class="sphere-core"></div>
+                                <div class="sphere-glow"></div>
+                                <div class="sphere-pulse"></div>
+                                
+                                <!-- Loading/Processing SVG circle -->
+                                <svg class="processing-svg" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45"></circle>
+                                </svg>
+                                
+                                <i id="micIcon" class="fa-solid fa-microphone mic-icon"></i>
+                            </div>
+                        </button>
+
+                        <!-- Dynamic Audio Wave Visualizer Bars -->
+                        <div id="soundWaves" class="wave-visualizer">
+                            <div class="wave-bar bar-1"></div>
+                            <div class="wave-bar bar-2"></div>
+                            <div class="wave-bar bar-3"></div>
+                            <div class="wave-bar bar-4"></div>
+                            <div class="wave-bar bar-5"></div>
+                            <div class="wave-bar bar-6"></div>
+                            <div class="wave-bar bar-7"></div>
+                            <div class="wave-bar bar-8"></div>
+                            <div class="wave-bar bar-9"></div>
+                            <div class="wave-bar bar-10"></div>
+                        </div>
+                    </div>
+
+                    <!-- Status Display -->
+                    <div class="status-card">
+                        <div class="status-badge-container">
+                            <span id="statusBadge" class="status-badge status-idle">Ready</span>
+                        </div>
+                        <p id="statusMsg" class="status-primary">Click to Speak</p>
+                        <p id="substatusMsg" class="status-secondary">VoxSphere processes your microphone audio fully offline.</p>
+                    </div>
+                </div>
+
+                <!-- Dashboard Controls Card -->
+                <div class="settings-card">
+                    <div class="settings-grid">
+                        <div class="settings-item">
+                            <label for="voiceSelect"><i class="fa-solid fa-volume-high"></i> TTS Voice Model</label>
+                            <div class="select-wrapper">
+                                <select id="voiceSelect">
+                                    <option value="default">Default System Voice</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-chevron"></i>
+                            </div>
+                        </div>
+                        <div class="settings-item toggle-item">
+                            <label><i class="fa-solid fa-comment-slash"></i> Mute TTS</label>
+                            <button id="muteToggle" class="toggle-btn" aria-label="Toggle Voice Mute">
+                                <i id="muteIcon" class="fa-solid fa-volume-up"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Conversation Stream (Chat Interface) -->
+            <section class="chat-console">
+                <div class="chat-card">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <h2><i class="fa-solid fa-message"></i> Dialogue Stream</h2>
+                        <button id="clearChatBtn" class="clear-btn" title="Clear Conversation">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+
+                    <!-- Chat Feed Scroll Area -->
+                    <div id="chatFeed" class="chat-feed">
+                        <!-- Welcome message -->
+                        <div class="message-wrapper assistant">
+                            <div class="message-avatar">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    Hello! I am **VoxSphere AI**, your voice-enabled LangChain assistant. Speak through the microphone sphere on the left or use the text box below to query me directly.
+                                </div>
+                                <span class="message-time">System Initialized</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Field -->
+                    <div class="chat-input-area">
+                        <form id="chatForm" class="chat-form">
+                            <input id="chatInput" type="text" placeholder="Send a message or mathematical expression..." autocomplete="off">
+                            <button type="submit" id="sendBtn" class="send-btn" aria-label="Send query">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="index.js"></script>
+</body>
+</html>
